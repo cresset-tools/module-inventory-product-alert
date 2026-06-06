@@ -11,8 +11,8 @@ use Magento\Backend\Block\Template\Context;
 use Magento\Backend\Helper\Data;
 use Magento\Framework\Module\Manager;
 use Magento\InventorySalesApi\Api\Data\SalesChannelInterface;
+use Magento\Catalog\Block\Adminhtml\Product\Edit\Tab\Alerts\AlertCustomerCollectionProviderInterface;
 use Magento\InventorySalesApi\Api\StockResolverInterface;
-use Magento\ProductAlert\Model\StockFactory;
 use Magento\Store\Api\Data\WebsiteInterface;
 
 /**
@@ -28,7 +28,7 @@ class Stock extends \Magento\Catalog\Block\Adminhtml\Product\Edit\Tab\Alerts\Sto
     /**
      * @param Context $context
      * @param Data $backendHelper
-     * @param StockFactory $stockFactory
+     * @param AlertCustomerCollectionProviderInterface $alertCustomerProvider
      * @param Manager $moduleManager
      * @param StockResolverInterface $stockResolver
      * @param array $data
@@ -36,12 +36,12 @@ class Stock extends \Magento\Catalog\Block\Adminhtml\Product\Edit\Tab\Alerts\Sto
     public function __construct(
         Context $context,
         Data $backendHelper,
-        StockFactory $stockFactory,
+        AlertCustomerCollectionProviderInterface $alertCustomerProvider,
         Manager $moduleManager,
         StockResolverInterface $stockResolver,
         array $data = []
     ) {
-        parent::__construct($context, $backendHelper, $stockFactory, $moduleManager, $data);
+        parent::__construct($context, $backendHelper, $alertCustomerProvider, $moduleManager, $data);
 
         $this->stockResolver = $stockResolver;
     }
